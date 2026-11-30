@@ -1,0 +1,49 @@
+/* Ember Clash — page chrome. One clear job: centre the 1280x720 canvas on
+   a dark backdrop and scale it to the window without ever stretching it. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #12081f;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+.stage-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+}
+#game {
+  width: min(1280px, 96vw);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #1d2f4d;
+  border: 3px solid #3d2a55;
+  border-radius: 6px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+  image-rendering: auto;
+}
+.hint {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  text-align: center;
+  max-width: 96vw;
+}
+/* Screenshot mode: the canvas fills the 1280x720 frame exactly, so the
+   entry's screenshots are the game itself edge to edge. */
+body.shot-mode { background: #000; }
+body.shot-mode .stage-wrap { padding: 0; gap: 0; }
+body.shot-mode #game {
+  width: 1280px;
+  height: 720px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.shot-mode .hint { display: none; }
